@@ -1,0 +1,11 @@
+streamlit
+pandas
+numpy
+sqlalchemy
+psycopg2-binary
+python-dotenv
+requests
+plotly
+Pillow
+google-api-python-client
+google-auth

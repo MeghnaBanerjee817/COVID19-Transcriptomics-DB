@@ -1,0 +1,77 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+
+# =========================
+# Virtual environments
+# =========================
+venv/
+.venv/
+env/
+ENV/
+
+# =========================
+# Secrets
+# =========================
+.env
+.env.*
+.streamlit/secrets.toml
+
+# =========================
+# Google service-account credentials
+# =========================
+*service-account*.json
+*service_account*.json
+covid19-transcriptomics-db-*.json
+
+# =========================
+# Database backups
+# =========================
+backup/
+*.backup
+*.dump
+
+# =========================
+# Temporary / test files
+# =========================
+test_*.py
+test_*.tiff
+test_*.png
+*.tmp
+
+# =========================
+# Streamlit cache
+# =========================
+.streamlit/cache/
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# IDE
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# R session files
+.RData
+.Rhistory
+
+# Local plot and table files
+Plots/
+Tables/
+
+# Old local database configuration
+database/dblocal.py
