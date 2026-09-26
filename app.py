@@ -14,9 +14,16 @@ Image.MAX_IMAGE_PIXELS = None
 @st.cache_data(show_spinner=False)
 def load_drive_plot(file_path):
 
-    local_path = download_drive_file(
-        str(file_path)
-    )
+    drive_path = str(file_path).replace("\\", "/").strip()
+
+    if "/Plots/" in drive_path:
+        drive_path = "Plots/" + drive_path.split("/Plots/", 1)[1]
+    elif drive_path.startswith("Plots/"):
+        pass
+    elif drive_path.startswith("COVID19_Transcriptomics_DB/Plots/"):
+        drive_path = drive_path.split("COVID19_Transcriptomics_DB/", 1)[1]
+
+    local_path = download_drive_file(drive_path)
 
     with Image.open(local_path) as img:
         return img.copy()
@@ -733,11 +740,14 @@ if page == "Gene Search":
 
                     image_path = volcano_df.iloc[0]["file_path"]
 
-                    st.image(
-                        image_path,
-                        caption=f"{comparison} Volcano Plot",
-                        use_container_width=True
-                    )
+                    try:
+                        plot_image = load_drive_plot(image_path)
+                        st.image(
+                            plot_image,
+                            caption=f"{comparison} Volcano Plot",
+                            use_container_width=True)
+                    except Exception as e:
+                        st.error(f"Could not load plot from Google Drive: {e}")
 
             # ==========================================
             # WGCNA Module Membership
@@ -1384,16 +1394,11 @@ if page == "Dataset Explorer":
 
                     st.markdown(f"### {row['plot_type']}")
 
-                    full_path = os.path.join(
-                        "C:/COVID19_Transcriptomics_DB",
-                        row["file_path"]
-                    )
-
-                    if os.path.exists(full_path):
-                        st.image(
-                            full_path,
-                            use_container_width=True
-                        )
+                    try:
+                        plot_image = load_drive_plot(row["file_path"])
+                        st.image(plot_image,use_container_width=True)
+                    except Exception as e:
+                        st.error(f"Could not load plot from Google Drive: {e}")
 
                     if pd.notna(row["description"]):
                         st.write(row["description"])
@@ -1484,21 +1489,11 @@ if page == "Dataset Explorer":
 
                 st.markdown(f"### {row['plot_type']}")
 
-                full_path = os.path.join(
-                    "C:/COVID19_Transcriptomics_DB",
-                    row["file_path"]
-                )
-
-                if os.path.exists(full_path):
-
-                    st.image(
-                        full_path,
-                        use_container_width=True
-                    )
-
-                else:
-
-                    st.warning(f"Image not found: {full_path}")
+                try:
+                    plot_image = load_drive_plot(row["file_path"])
+                    st.image(plot_image,use_container_width=True)
+                except Exception as e:
+                    st.error(f"Could not load plot from Google Drive: {e}")
 
                 if pd.notna(row["description"]):
                     st.write(row["description"])
@@ -1567,28 +1562,16 @@ if page == "Dataset Explorer":
 
                 st.markdown(f"### {row['plot_type']}")
 
-                full_path = os.path.join(
-                    "C:/COVID19_Transcriptomics_DB",
-                    row["file_path"]
-                )
-
-                if os.path.exists(full_path):
-
-
-                    img = Image.open(full_path)
+                try:
+                    img = load_drive_plot(row["file_path"])
 
                     # Resize while keeping aspect ratio
                     img.thumbnail((2000, 2000))
 
-                    st.image(
-                        img,
-                        use_container_width=True
-                    )
+                    st.image(img,use_container_width=True)
 
-                else:
-                    st.write(repr(full_path))
-                    st.write(os.path.exists(full_path))
-                    st.warning(f"Image not found: {full_path}")
+                except Exception as e:
+                    st.error(f"Could not load plot from Google Drive: {e}")
         #GO enrichment
         st.subheader("GO Enrichment")
 
@@ -1653,25 +1636,14 @@ if page == "Dataset Explorer":
             for _, row in go_plot_df.iterrows():
 
                 st.markdown(f"### {row['plot_type']}")
-
-                full_path = os.path.join(
-                    "C:/COVID19_Transcriptomics_DB",
-                    row["file_path"]
-                )
-
-                if os.path.exists(full_path):
-
-                    img = Image.open(full_path)
+                try:
+                    img = load_drive_plot(row["file_path"])
                     img.thumbnail((2000, 2000))
 
-                    st.image(
-                        img,
-                        use_container_width=True
-                    )
+                    st.image(img,use_container_width=True)
 
-                else:
-
-                    st.warning(f"Image not found: {full_path}")
+                except Exception as e:
+                    st.error(f"Could not load plot from Google Drive: {e}")
 
                 if pd.notna(row["description"]):
                     st.write(row["description"])
@@ -1714,24 +1686,14 @@ if page == "Dataset Explorer":
 
                 st.markdown(f"### {row['plot_type']}")
 
-                full_path = os.path.join(
-                    "C:/COVID19_Transcriptomics_DB",
-                    row["file_path"]
-                )
-
-                if os.path.exists(full_path):
-
-                    img = Image.open(full_path)
+                try:
+                    img = load_drive_plot(row["file_path"])
                     img.thumbnail((2000, 2000))
 
-                    st.image(
-                        img,
-                        use_container_width=True
-                    )
+                    st.image(img,use_container_width=True)
 
-                else:
-
-                    st.warning(f"Image not found: {full_path}")
+                except Exception as e:
+                    st.error(f"Could not load plot from Google Drive: {e}")
 
                 if pd.notna(row["description"]):
                     st.write(row["description"])
