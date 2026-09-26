@@ -26,7 +26,11 @@ def load_drive_plot(file_path):
     local_path = download_drive_file(drive_path)
 
     with Image.open(local_path) as img:
-        return img.copy()
+        # Resize before caching to reduce Streamlit Cloud memory usage
+        img.thumbnail((1600, 1600))
+
+        # Convert to a compact RGB image before caching
+        return img.convert("RGB").copy()
 # ==========================
 # Sidebar Navigation
 # ==========================
